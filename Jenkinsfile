@@ -4,21 +4,19 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        PYTHON = "C:\\Users\\student\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
     }
 
     stages {
+
         stage('1. Checkout Code') {
             steps {
                 checkout scm
             }
         }
 
-      stage('2. Application Build & Test') {
-    steps {
-        bat 'docker run --rm -v "%CD%:/app" -w /app python:3.11-slim python app.py'
-    }
-}
+        stage('2. Application Build & Test') {
+            steps {
+                bat 'docker run --rm -v "%CD%:/app" -w /app python:3.11-slim python app.py'
             }
         }
 
