@@ -14,10 +14,11 @@ pipeline {
             }
         }
 
-        stage('2. Application Build & Test') {
-            steps {
-                bat '"%PYTHON%" --version'
-                bat '"%PYTHON%" app.py'
+      stage('2. Application Build & Test') {
+    steps {
+        bat 'docker run --rm -v "%CD%:/app" -w /app python:3.11-slim python app.py'
+    }
+}
             }
         }
 
